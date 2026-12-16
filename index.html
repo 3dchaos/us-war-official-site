@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="美国大战 · 自由县的末班车。24 人抢一个座，查首测攻略、战场地图、技能书与装备，听自由县电台。">
+<title>美国大战 · 自由县的末班车</title>
+<link rel="icon" href="assets/eagle.webp"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="model.js"></script><script defer src="main.js"></script>
+</head>
+<body id="home">
+<header><div class="shell bar">
+<a href="#home" class="brand"><img src="assets/eagle.webp" alt=""><img src="assets/logo.webp" alt="美国大战"></a>
+<nav><a href="#home" class="active">首页</a><a href="#story">游戏介绍</a><a href="#guide">生存攻略</a><a href="#map">战场地图</a><a href="#people">人物档案</a><a href="#items">装备技能</a><a href="#radio">影音电台</a></nav>
+<button class="music" aria-label="播放游戏音乐" title="播放游戏音乐"><i></i><i></i><i></i><i></i><i></i></button>
+<button class="btn download"><svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>登录器下载</button>
+<button class="menu" aria-label="展开导航" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" aria-label="美国大战">
+<h1><img src="assets/hero.webp" alt="美国大战" width="1983" height="793" fetchpriority="high"></h1>
+<div class="slogan">★　24人抢座，只有1人上车！　★</div>
+<div class="rip"></div>
+</section>
+<div class="shell shortcuts">
+<a href="#guide"><img src="assets/man.webp" alt=""><b>生存攻略</b><span>SURVIVAL GUIDE</span><i>➜</i></a>
+<a href="#people"><img src="assets/cap.webp" alt=""><b>人物档案</b><span>WHO'S WHO</span><i>➜</i></a>
+<a href="#items"><img src="assets/book.webp" alt=""><b>装备技能</b><span>GEAR &amp; SKILLS</span><i>➜</i></a>
+<a href="#radio"><img src="assets/radio.webp" alt=""><b>影音电台</b><span>RADIO &amp; TV</span><i>➜</i></a>
+</div>
+<section class="shell block" id="story">
+<div class="title"><small>LIBERTY COUNTY</small><h2>欢迎来到<span>自由县</span></h2></div>
+<div class="two story">
+<button class="photo" data-img="story" data-name="加油站的最后一位顾客"><img src="assets/story.webp" loading="lazy" alt="自由县公路旁的落难平民"><b>GREETINGS FROM LIBERTY COUNTY</b></button>
+<article>
+<div class="stamp">自由县紧急广播</div>
+<h3>车票免费。座位另算。</h3>
+<p>战时的美国，州政府把供电、防护和撤离一股脑包给了同一家公司。白圈里是还交得起服务费的街区。身后警笛一响，恭喜，您家停保了。</p>
+<p>《美国大战》是一场单人撤离赛。你和全县最倒霉的一群平民同场，落地捡装备，翻书学招，打怪升级，追着安全区跑。总统忙着打电话，电视台忙着拉赞助，末班车只给最后一名幸存者留座。</p>
+<p>冠军拿了支票，上车两条街就被请下去。司机指了指合同小字，“只负责送出危险区。”</p>
+<div class="stats"><div><strong>8–24</strong>参赛人数</div><div><strong>60</strong>分钟上限</div><div><strong>1</strong>撤离座位</div></div>
+</article></div>
+<div class="report">
+ <div id="pressPhoto"></div>
+ <article><div class="stamp">自由县晚报 · 战地手记</div>
+ <h3 id="headline"></h3><p id="reportText"></p>
+ <div class="pager"><button aria-label="上一篇">←</button><b id="edition"></b><button aria-label="下一篇">→</button></div>
+ </article>
+</div></section>
+<section class="dark" id="guide"><div class="shell block">
+<div class="title"><small>SURVIVAL GUIDE</small><h2>末班车<span>生存攻略</span></h2></div>
+<div id="chapters" class="tabs"></div><div id="lesson" class="two"></div>
+</div></section>
+<section id="map" class="shell block">
+<div class="title"><small>FIELD MAP</small><h2>自由县<span>战场地图</span></h2></div>
+<div class="map-layout"><div class="board"><img src="assets/map.webp" alt="自由县战场全图" loading="lazy" width="1200" height="800"><svg id="rings" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins"></div><button class="enlarge" data-img="map" data-name="自由县全图 · 1600 × 1600">⤢ 查看大图</button></div>
+<article id="location"></article></div>
+<div class="tabs" id="places"></div>
+<div class="simulate"><label>首圈预演 <select id="size"><option>18–24 人</option><option>12–17 人</option><option>8–11 人</option></select></label>
+<button id="spin" class="link">随机抽圈</button><button id="clear" hidden>清除</button>
+<span id="route" aria-live="polite">9 条航线，288 个首圈。抽一次看看该往哪边跑。</span></div>
+<p class="hint">游戏里按 Ctrl + M 开关地图，左键标点，右键清除并停步。绿箭头指向自选位置，黄箭头带你回圈。</p>
+</section>
+<section class="dark" id="people"><div class="shell block">
+<div class="title"><small>WHO'S WHO</small><h2>总站<span>人物档案</span></h2></div>
+<div class="tabs" id="roster"></div><div class="two" id="profile"></div>
+<div class="subhead"><h3>平民换装间</h3><b>3D MODEL</b></div>
+<div class="two models">
+<div class="viewer"><canvas width="960" height="780" aria-label="可旋转人物模型"></canvas><span id="loading">正在取件…</span><img id="fallback" alt="角色原画" hidden></div>
+<article><h3 id="modelName"></h3><p id="modelInfo"></p><div class="tabs" id="outfits"></div>
+<div id="adjust"><label>旋转 <input type="range" min="-180" max="180" value="0" id="angle"></label><label>缩放 <input type="range" min="80" max="210" value="100" id="zoom"></label></div>
+<button class="link" id="draft">查看造型设计稿 ↗</button></article></div>
+</div></section>
+<section id="items" class="block shell">
+<div class="title"><small>COUNTY ARCHIVES</small><h2>装备技能<span>大图鉴</span></h2></div>
+<div class="tools"><div id="groups" class="tabs"></div><input type="search" placeholder="搜名称、部位、效果…" aria-label="搜索当前图鉴" maxlength="40"></div>
+<div class="tabs" id="filters"></div><p id="tips"></p><div id="list"></div>
+</section>
+<section id="radio" class="dark"><div class="shell block">
+<div class="title"><small>ON AIR • FM 66</small><h2>自由县<span>影音电台</span></h2></div>
+<div class="two studio"><div><img src="assets/radio.webp" loading="lazy" alt=""><h3 id="track"></h3><audio controls preload="none"></audio></div><div id="tracks"></div></div>
+<div class="subhead"><h3>动作放映厅</h3><b>MOTION</b></div>
+<div class="two films">
+<figure><video controls playsinline preload="none" poster="assets/team.webp" src="assets/video0.mp4"></video><figcaption>总站十人组 · 待机动作</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/clothes.webp" src="assets/video1.mp4"></video><figcaption>从补货员到校队新人 · 换装动作</figcaption></figure></div>
+<div class="subhead"><h3>游戏界面实览</h3><b>IN GAME UI</b></div><div id="gallery"></div>
+</div></section>
+</main>
+<footer class="shell"><img src="assets/eagle.webp" loading="lazy" alt=""><div><b>美国大战 · 自由县的末班车</b><small>首测资料站　/　架空戏仿，剧情纯属虚构</small></div><button class="btn download">登录器下载</button><a href="#home">回到顶部 ↑</a></footer>
+<dialog aria-label="详情"><button class="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
+</body></html>
