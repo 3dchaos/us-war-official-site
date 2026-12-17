@@ -20,6 +20,7 @@ function tabs(sel,labels,change,current=0) {
   b.textContent=label; b.onclick=()=>pick(i); row.append(b);
  });
  pick(current);
+ return pick;
 }
 const dialog=$('dialog');
 function show(html,large=false){
@@ -78,6 +79,11 @@ const lessons=[
  ['B','近身打卡流','工会重击、隔线追责、街头横扫，抢位靠高峰抢道。搭橄榄球冠军戒和联赛纪念棒。冲撞有等级限制，先找普通怪升级。'],
  ['C','小店遛猫流','竞选游说尝试带一只低级怪，复兴布道配联邦追缉令，急诊绿灯补血。巡街猫哨、牧场铜铃、稻田护符和游说共用一只随从上限。'],
  ['D','换书前先算冷却','社区大学证读书回蓝，急诊腕带加强急救，夜班快递靴回圈加速。三种急救共用 4 秒冷却。临时通行证和罐装咖啡共用 10 秒，赶路前先忍住咖啡瘾。']]],
+ ['装备搭配','ui/8','白装也能配金装，穿齐两件才生效',[
+ ['01','先看下限，再决定要不要赌一把','金色小联盟球棒攻击 15–17，消防斧 10–23，旧货店霰弹枪 4–29。对手只剩一口血时，球棒更稳。想打出高伤害，试试霰弹枪配易拉罐拉环。'],
+ ['02','前期抢经验，满级换护具','快餐店纸帽配记者通行牌，35 级前每杀一只野怪额外拿 7 点经验。满级后换橄榄球头盔和护具，单次受伤达到 20 点时减免 6 点，冷却 8 秒。'],
+ ['03','缺蓝时留一只扫码腕表','工业吹风机配仓储扫码腕表，魔法值低于 40 点时打出伤害可回蓝 8%，冷却 12 秒。想提高法术下限可以换电网检修杆。'],
+ ['04','换武器不能跳过冷却','球棒、霰弹枪、伐木竞赛斧和工业吹风机的命中联动共用冷却。打开下方大图鉴的「装备联动」，点装备名就能查看五档属性。']]],
  ['全县大事件','ui/10','首测事件表 · 以当局广播坐标为准',[
  ['00:58','补给开张，手慢就只剩包装','每波分散在 3 到 6 个点，前期每隔约 25 到 29 秒一波，后期延长至 33 到 42 秒，43:30 停止。01:30 起每 125 秒一轮通缉怪。'],
  ['06:00','公投兑现，县长辞职倒计时','按公投结果领药、抢五金或看提前预告。08:00 县长留下公文包，捡到先保管好，到 34 分钟再签字。'],
@@ -207,9 +213,10 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:'600px'});
 observer.observe($('.viewer'));
 
-const categories=['gear','skill','tool','mob'];
+const categories=['gear','pairs','skill','tool','mob'];
 const help=[
- '42 种装备，五档共 210 件。点选装备，拖动模型转动视角。五档共用造型，网页光效为示意。',
+ '42 款装备，五档共 210 件，每件属性组合不同。点「五档属性对照」看成长，拖动模型可旋转。五档共用造型，光效为示意。',
+ '10 组搭配，白装也能配金装。穿齐两件才生效，同款联动不叠加。四组命中效果共用冷却。点装备名看五档属性。',
  '32 招通用，4 招党派专属，五档共 180 本。点开查效果、强度和冷却。',
  '30 件战局道具，另附 1 张作废观战票。随从只能同时带一只。',
  '10 种普通怪、5 种精英、3 位首领，另有代班公路逃兵。点开查经验、生命和掉落。'
@@ -221,19 +228,36 @@ const loot={
  代班:'补位用的代班员，不掉战利品。'
 };
 const icon=(id,cls='')=>'<img loading="lazy" class="'+cls+'" src="assets/icons/'+id+'.png" alt="">';
+const pairs=[
+ ['命中','小联盟球棒','棒球手套','打出伤害时额外造成 4 点伤害，冷却 5 秒。'],
+ ['命中','旧货店霰弹枪','易拉罐拉环','单次伤害达到 24 点，再加 7 点，冷却 7 秒。'],
+ ['命中','伐木竞赛斧','劳保手套','生命低于 85 点时打出伤害，额外加 6 点，冷却 4 秒。'],
+ ['命中','工业吹风机','仓储扫码腕表','魔法值低于 40 点时打出伤害，回蓝 8%，冷却 12 秒。'],
+ ['防护','橄榄球护具(男)','橄榄球头盔','单次受伤达到 20 点时减免 6 点，冷却 8 秒。与替死鬼、格挡和首次减伤互斥。'],
+ ['急救','急救员外套(男)','急诊腕带','创可贴、急救包和喷雾额外恢复最大生命的 10%，含腕带自带的 6%。禁疗时无效。'],
+ ['急救','塑料婚戒','医保手环','成功使用创可贴、急救包或喷雾时，同时回蓝 6%。'],
+ ['击杀','废土扩音器','候选人戒指','杀野怪让党派技能剩余冷却缩短 4 秒，含戒指自带的 2 秒。'],
+ ['击杀','快餐店纸帽','记者通行牌','35 级前每杀一只野怪额外获得 7 点经验，含通行牌自带的 3 点。'],
+ ['回圈','房车钥匙','夜班快递靴','从红区返回触发快递靴时，加速 4 秒并回蓝 10%，冷却 25 秒。']
+];
+const grades=['Ⅰ 白','Ⅱ 绿','Ⅲ 蓝','Ⅳ 紫','Ⅴ 金'];
 let currentQuality=0;
+let selectedGear='消防斧';
 function inspectGear(name,rows){
+ selectedGear=name;
  const base=Number(rows[0][0]);
  const id=({664:1,674:2,684:3,694:4})[base]||base;
  $('#blueprint').dataset.img='gear'+base;
  $('#blueprint').dataset.name=name+' · 制作设计稿';
  $('#gname').textContent=name;
  showGear(id,base);
- tabs('#quality',['Ⅰ 白','Ⅱ 绿','Ⅲ 蓝','Ⅳ 紫','Ⅴ 金'],i=>{
+ $('#tiers').innerHTML=rows.map((r,i)=>'<div><b>'+grades[i]+'</b>'+r[2].split('|')[0].split(' · ')[1]+'</div>').join('');
+ tabs('#quality',grades,i=>{
   currentQuality=i;
   const [code,type,info]=rows[i];
   $('#gear-view').style.setProperty('--glow',['#63839b','#15b76b','#1c81e2','#ac4cd8','#ed9e16'][i]);
   $('#gstats').innerHTML=icon(code,'itemIcon')+'<div>'+info.split('|').join('<br>')+'</div>';
+  all('#tiers div').forEach((row,n)=>row.classList.toggle('active',n===i));
   showGear.setTier(i);
  },currentQuality);
  all('#list button').forEach(b=>b.classList.toggle('active',b.dataset.gear===name));
@@ -248,19 +272,53 @@ function item(name,rows){
  else display(0);
 }
 const search=$('input[type=search]');
-tabs('#groups',['装备','技能书','补给道具','怪物掉落'],index=>{
+function showPairs(){
+ const filters=['全部',...new Set(pairs.map(row=>row[0]))];
+ $('#counter').hidden=true;
+ function render(i){
+  const list=$('#list');
+  list.replaceChildren();
+  for(const [kind,left,right,tip] of pairs){
+   if(i&&kind!==filters[i])continue;
+   if(!(kind+left+right+tip).includes(search.value.trim()))continue;
+   const card=document.createElement('article');
+   const pick=name=>{
+    const button=document.createElement('button');
+    button.innerHTML=icon(DB.gear[name][0][0])+'<span>'+name+'</span>';
+    button.onclick=()=>{
+     selectedGear=name;
+     selectGroup(0);
+     $('#counter').scrollIntoView({block:'nearest'});
+     $('#growth summary').focus({preventScroll:true});
+    };
+    return button;
+   };
+   const line=document.createElement('div');
+   line.append(pick(left),'＋',pick(right));
+   card.innerHTML='<p><b>'+kind+'</b>'+tip+'</p>';
+   card.prepend(line);
+   list.append(card);
+  }
+  if(!list.childElementCount)list.textContent='没有匹配结果，试试「回蓝」或「急救」。';
+  search.oninput=()=>render(i);
+ }
+ tabs('#filters',filters,render);
+}
+const selectGroup=tabs('#groups',['装备','装备联动','技能书','补给道具','怪物掉落'],index=>{
  const key=categories[index],mobs=key==='mob';
+ search.value='';
+ $('#tips').textContent=help[index];
+ $('#catalogue').classList.toggle('rack',key==='gear');
+ $('#catalogue').classList.toggle('pairs',key==='pairs');
+ if(key==='pairs')return showPairs();
  const entries=mobs?DB.mob.map(([name,...meta])=>[name,meta]):Object.entries(DB[key]);
  const typeOf=([,r])=>mobs?r[0]:r[0][1];
  const filters=['全部',...new Set(entries.map(typeOf))];
- search.value='';
- $('#tips').textContent=help[index];
  function render(filter){
   const q=search.value.trim();
   const list=$('#list');list.replaceChildren();list.scrollTop=0;
   const gear=key==='gear';
   $('#counter').hidden=true;
-  $('#catalogue').classList.toggle('rack',gear);
   entries.forEach((entry,n)=>{
    const [name,rows]=entry,kind=typeOf(entry);
    if(filter&&kind!==filters[filter])return;
@@ -280,8 +338,9 @@ tabs('#groups',['装备','技能书','补给道具','怪物掉落'],index=>{
   if(!list.childElementCount)list.textContent='没有匹配结果，换个词试试。';
   if(gear&&list.childElementCount){
    $('#counter').hidden=false;
-   const first=list.querySelector('[data-gear="消防斧"]')||list.firstChild;
+   const first=list.querySelector('[data-gear="'+selectedGear+'"]')||list.firstChild;
    inspectGear(first.dataset.gear,DB.gear[first.dataset.gear]);
+   if(first.offsetTop>list.offsetTop+list.clientHeight-first.offsetHeight)list.scrollTop=first.offsetTop-list.offsetTop;
   }
   search.oninput=()=>render(filter);
  }

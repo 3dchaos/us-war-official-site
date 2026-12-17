@@ -196,6 +196,25 @@ dialog:not(.image) img:not(.itemIcon){margin:auto}
 #gstats{display:flex;align-items:center;gap:6px;font-size:15px;margin:14px 0}
 #gstats img{width:48px;height:48px}
 #blueprint{padding:4px 10px;font-size:13px}
+#growth{border-top:1px dashed #a88c62}
+#growth summary{font-size:15px;color:var(--blue)}
+#growth summary:hover,#growth[open] summary{color:#ab241c}
+#tiers{margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+#tiers div{display:grid;grid-template-columns:4em 1fr;padding:5px 8px}
+#tiers div.active{background:var(--yellow)}
+.pairs #list{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.pairs article{border:var(--line);background:#fff5dd;box-shadow:3px 3px var(--ink);padding:14px}
+.pairs article>div{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:8px;font-weight:bold}
+.pairs #list button{height:100%;padding:5px;gap:8px;border:0;background:var(--ink);color:var(--cream)}
+.pairs #list button:hover,.pairs #list button:focus-visible{color:var(--ink);background:var(--yellow)}
+.pairs p{margin:12px 0 0;font-size:15px}
+.pairs b{color:#ab241c;margin-right:.7em}
+@media(max-width:480px){
+ .pairs article{padding:10px}.pairs article>div{gap:4px}
+ .pairs #list button{flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:13px}
+ #groups{justify-content:start}#groups button{font-size:13px;padding:5px 6px}
+ #filters button{font-size:13px;padding:5px 7px}
+}
 @media(max-width:1080px){#guests{gap:12px}#guests article>div:last-child{margin-inline:0;font-size:13px}}
 @media(max-width:930px){.rack{grid-template-columns:1fr}.rack #list{max-height:300px}.rack #counter{width:min(100%,590px);margin:auto}#guests{grid-template-columns:repeat(2,1fr)}#location p{min-height:0}}
 @media(max-width:720px){

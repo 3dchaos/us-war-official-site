@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="美国大战 · 自由县的末班车。24 人抢一个座，查首测攻略、战场地图、技能书与装备，听自由县电台。">
+<meta name="description" content="美国大战 · 自由县的末班车。查 210 件装备的五档属性、10 组装备联动、技能书与战场地图，听自由县电台。">
 <title>美国大战 · 自由县的末班车</title>
 <link rel="icon" href="assets/eagle.webp"><link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script><script defer src="model.js"></script><script defer src="main.js"></script>
@@ -88,7 +88,9 @@
 <div class="ginfo">
 <div id="gadjust"><label>转向 <input type="range" id="gangle" min="-180" max="180" value="0"></label><label>缩放 <input type="range" id="gzoom" min="60" max="240" value="100"></label></div>
 <h3 id="gname"></h3><div class="tabs" id="quality"></div>
-<div id="gstats"></div><button id="blueprint" class="link">放大设计稿 ↗</button>
+<div id="gstats"></div>
+<details id="growth"><summary>五档属性对照</summary><div id="tiers"></div></details>
+<button id="blueprint" class="link">放大设计稿 ↗</button>
 </div></div>
 <div id="list"></div></div>
 </section>
