@@ -63,7 +63,7 @@ const lessons=[
  ['新手上车','station','自由县总站 · 北边领号，南边发车',[
  ['01','先找售票员，别追着车跑','在总站北侧（67,55）找售票员。开放报名后领号参赛，身上原有物品自动寄存，没排队时可从寄存仓库取回。输入 @战局 也能打开菜单。常规局 8 人起，最多 24 人，禁止组队和交易。'],
  ['02','选党、投票、挑个落脚点','党派给被动，公投改全局。落点可选白宫、自由女神广场、自由大街或随机分散。地标周围分开落地，最后 5 秒锁定。第一次玩就选广场，往北能认到白宫。'],
- ['03','落地先看路，再看地上有什么','开局 8 秒保护，结束后开始投放装备、药品和书。先补主手、外套和一招远程，再找普通怪过渡。00:58 起有定时补给，01:30 起留意通缉令。'],
+ ['03','落地先看路，再看地上有什么','开局 8 秒保护，结束后开始投放装备、药品和书。先补主手、外套和一招远程，再找普通怪过渡。按 M 打开大图，左键点选目的地。00:58 起有定时补给，01:30 起留意通缉令。'],
  ['04','28 级出门，35 级封顶','全员都是美国平民，统一 28 级战士底职。打怪或用夜校学分券升级，累计 2900 经验封顶。每升一级，攻击、魔法、道术各加 1。回总站等级和经验重置。']]],
  ['党派公投','ui/4','四个党，外加一个办驾照路过的',[
  ['01','公路自由党 · 路是你的，油钱也是','前 28 分钟首次出圈可领创可贴。专属书「应急车道」加速 3 秒。要穿过空地，先把落脚点标好。'],
@@ -99,36 +99,80 @@ tabs('#chapters',lessons.map(a=>a[0]),i=>{
  $('#lesson').innerHTML='<article>'+rows.map(([time,title,body],n)=>'<details '+(n===0?'open':'')+'><summary><time>'+time+'</time>'+title+'</summary><p>'+body+'</p></details>').join('')+'</article><aside>'+photo(pic,caption)+'<span>'+caption+'</span></aside>';
 });
 
-const places=[
- ['白宫',50,44,0,'自选落点','北边有医院，南边是广场。近处补给一到手就看路口，别把白宫门前当成私人停车位。'],
- ['自由女神广场',50,51,1,'自选落点','以女神像认方向。向北去白宫，向东南转自由大街，先看圈再决定走哪条。'],
- ['自由大街',59,58,5,'自选落点','街道笔直，交叉路口多。沿街移动时留意两侧岔路，用隔离火带给自己争点时间。'],
- ['县立机场',18,16,6,'西北','跑道开阔，向东过北岭桥。目标圈偏南时，早点从拖车公园方向绕。'],
- ['松溪拖车公园',17,30,7,'西岸','河边有松溪桥和老城桥两条路。过桥前先看对岸有没有人在收过路费。'],
- ['老麦农场',18,52,4,'西岸','谷仓旁边是西岸公路。向东走联邦大桥，往南还有南田桥可选。'],
- ['北岭教堂',41,17,3,'北部','从北岭一带向东南可到县立医院。小镇街巷多，跟着公路走比闷头撞墙快。'],
- ['靖国厕所',67,48,8,'东区','东区大卖场西南的独特地标。出门接主路，向东能到 66 号加油站。'],
- ['66 号加油站',81,53,2,'东区 · 配图为公路餐厅','沿东区公路向北可到汽车影院，向南可去港区货场。留意路口广播，餐厅可不管送餐进圈。']
+const guests=[
+ ['特朗普',801,699,0,'白宫门口，讲话不限时','We will make America great again!','maga',0],
+ ['金三胖',279,260,3,'县立机场，专机失踪','我的专机呢？怎么给我留了辆摆渡车？','',0],
+ ['高市早苗',1072,753,4,'靖国厕所，现场连线','汪　汪　汪 …','bark',1]
 ];
-function locate(i){
- const [name,,,pic,tag,desc]=places[i];
- $('#location').innerHTML=photo('place'+pic,name+' · '+tag)+'<h3>'+name+'</h3><b>'+tag+'</b><p>'+desc+'</p>';
- all('#pins button').forEach((b,k)=>b.classList.toggle('active',i===k));
+const directions=[
+ '特朗普就在白宫南侧（801,699）。沿中轴向南就是自由女神广场。',
+ '白宫正南。绕开喷泉池，从东南出口往自由大街走。',
+ '路口残车多。往西北回广场，往南转旧车站，留神两边的岔路。',
+ '跑道南边找金三胖。过河向东走北岭桥，向南可转松溪拖车公园。',
+ '东区大卖场西南侧，门外站着高市早苗。向东南走是 66 号加油站。',
+ '西岸房车营地，东北方向通机场，向东过松溪桥。',
+ '正门外是第十四救护队留下的物资。西北是北岭教堂，东侧是棒球场。',
+ '球场边有临时病房。沿西边公路去县立医院，往南留意大卖场方向。',
+ '东北角的银幕下散着废车。向西到棒球场，向南往加油站。',
+ '谷仓在西岸，最近的过河路线是联邦大桥，先查桥头再上桥。',
+ '停车场附近有多排店面。向西可回市区，西南方向找靖国厕所。',
+ '七号撤离车停在加油棚西侧。沿主路向北到汽车影院，往南到港区。',
+ '从西桥进城后的歇脚点。目标圈在南部时，可沿路向东转旧车站。',
+ '广场正南方，站外还停着一辆撤离巴士。东南方向通水塔营地。',
+ '东南沿岸，集装箱堆在空地中央。向北找加油站，向西撤往旧车站。',
+ '全县南部的临时救护点。往北出营，西北方向可转旧车站。',
+ '教堂外有一排十字架。向西过北岭桥去机场，东南方向是县立医院。',
+ '最北面的渡河通道，西侧通机场，东侧接北岭一带。',
+ '从拖车公园往东的近路，过桥后可沿路北上或向南回城区。',
+ '拖车公园和农场之间的过河点，东岸公路通往白宫片区。',
+ '老麦农场东边的大桥，从西岸进广场的直通路线。',
+ '桥下有条小船，渡口在 442,1021。上桥过河才是正经路线。',
+ '西南方向的过河口。东侧公路通西桥汽车旅馆，再往东是旧车站。'
+];
+function layer(mode,start=0){
+ const people=mode===1;
+ const rows=people?guests:mode===0?DB.places.slice(0,17):DB.places.slice(17);
+ all('#layers button').forEach((b,k)=>b.classList.toggle('active',mode===k));
+ $('#pins').replaceChildren();
+ rows.forEach(([name,x,y],i)=>{
+  const b=document.createElement('button');
+  b.style.left=x/16+'%';b.style.top=y/16+'%';b.title=name+' · '+x+','+y;
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML='<span>'+(i+1)+'</span><em>'+name+'</em>';
+  b.onclick=()=>$('#places').children[i].click();
+  $('#pins').append(b);
+ });
+ tabs('#places',rows.map((a,i)=>i+1+' '+a[0]),i=>{
+  const [name,x,y]=rows[i],id=people?rows[i][3]:mode===2?i+17:i;
+  const tag=people?DB.places[id][0]:id<3?'自选落点':id>=17?'过河路线':'战场地标';
+  $('#location').innerHTML=photo('place'+id,DB.places[id][0]+' · 周边实景')+'<h3>'+name+'</h3><b>'+tag+'　'+x+', '+y+'</b><p>'+(people?'「'+rows[i][5]+'」':directions[id])+'</p>';
+  all('#pins button').forEach((b,k)=>b.classList.toggle('active',i===k));
+ },start);
 }
-places.forEach(([name,x,y],i)=>{
- const b=document.createElement('button');
- b.style.left=x+'%';b.style.top=y+'%';b.title=name;b.setAttribute('aria-label',name);
- b.innerHTML='<span>'+(i+1)+'</span>';b.onclick=()=>$('#places').children[i].click();
- $('#pins').append(b);
-});
-tabs('#places',places.map((a,i)=>i+1+' '+a[0]),locate);
-
+all('#layers button').forEach((b,i)=>b.onclick=()=>{$('#clear').click();layer(i)});
+layer(0);
 const music=$('audio'),voice=new Audio(),videos=all('video');
 const media=[music,voice,...videos];
 media.forEach(el=>el.addEventListener('play',()=>media.forEach(other=>{if(el!==other)other.pause()})));
 function play(el){el.play().catch(e=>{if(e.name!=='AbortError')show('<h3>播放失败</h3><p>请检查媒体文件是否完整，或换用支持此格式的浏览器。</p>')})}
+guests.forEach(([name,x,y,id,title,line,sound,pic],i)=>{
+ const card=document.createElement('article');
+ card.innerHTML='<div class="poster">'+img('visitor'+i+'_'+pic,name+' · 游戏造型')+'<b>0'+(i+1)+'</b><h3>'+name+'</h3></div><h4>'+title+'</h4><p>“'+line+'”</p><div><button class="pin-link">⌖ '+DB.places[id][0]+'　'+x+','+y+' ↗</button>'+(sound?'<button class="sample">▶ 试听</button>':'<small>文字对白</small>')+'</div>';
+ card.querySelector('.pin-link').onclick=()=>{
+  $('#clear').click();layer(1,i);location.hash='map';$('#map').scrollIntoView();
+ };
+ if(sound){
+  const b=card.querySelector('.sample');
+  const clip=new Audio();media.push(clip);
+  clip.src='assets/audio/'+sound+'.wav';
+  clip.onplay=()=>b.textContent='Ⅱ 暂停';
+  clip.onpause=()=>b.textContent='▶ 试听';
+  b.onclick=()=>clip.paused?play(clip):clip.pause();
+ }
+ $('#guests').append(card);
+});
 const people=[
- ['小蛮','62,66','总站向导。刚下车找不着北，先来听她指路。'],
+ ['小蛮','62,66','总站向导兼试衣间掌柜。先找售票员寄存物品，空包卸装后选「装备试穿」。挑部位和品质，领号或登车前自动收回。'],
  ['总站售票员','67,55','领号报名、寄存行李、选择降落点。白宫也没有免排队通道。'],
  ['总站调度','67,75','等车先问他本班还有几个人。能凑齐一车，不保证能一起回来。'],
  ['公路自由党','48,58','前 28 分钟首次出圈送创可贴。专属「应急车道」。'],
@@ -165,7 +209,7 @@ observer.observe($('.viewer'));
 
 const categories=['gear','skill','tool','mob'];
 const help=[
- '42 种装备，五档共 210 件。点图标对照属性，攻、魔、道分别代表攻击、魔法、道术。',
+ '42 种装备，五档共 210 件。点选装备，拖动模型转动视角。五档共用造型，网页光效为示意。',
  '32 招通用，4 招党派专属，五档共 180 本。点开查效果、强度和冷却。',
  '30 件战局道具，另附 1 张作废观战票。随从只能同时带一只。',
  '10 种普通怪、5 种精英、3 位首领，另有代班公路逃兵。点开查经验、生命和掉落。'
@@ -177,8 +221,25 @@ const loot={
  代班:'补位用的代班员，不掉战利品。'
 };
 const icon=(id,cls='')=>'<img loading="lazy" class="'+cls+'" src="assets/icons/'+id+'.png" alt="">';
+let currentQuality=0;
+function inspectGear(name,rows){
+ const base=Number(rows[0][0]);
+ const id=({664:1,674:2,684:3,694:4})[base]||base;
+ $('#blueprint').dataset.img='gear'+base;
+ $('#blueprint').dataset.name=name+' · 制作设计稿';
+ $('#gname').textContent=name;
+ showGear(id,base);
+ tabs('#quality',['Ⅰ 白','Ⅱ 绿','Ⅲ 蓝','Ⅳ 紫','Ⅴ 金'],i=>{
+  currentQuality=i;
+  const [code,type,info]=rows[i];
+  $('#gear-view').style.setProperty('--glow',['#63839b','#15b76b','#1c81e2','#ac4cd8','#ed9e16'][i]);
+  $('#gstats').innerHTML=icon(code,'itemIcon')+'<div>'+info.split('|').join('<br>')+'</div>';
+  showGear.setTier(i);
+ },currentQuality);
+ all('#list button').forEach(b=>b.classList.toggle('active',b.dataset.gear===name));
+}
 function item(name,rows){
- show('<h3>'+name+'</h3>'+(DB.gear[name]?'<div class="design">'+img('gear'+rows[0][0],name+' · 设计稿')+'</div>':'')+'<div id="tier" class="tabs"></div><article id="attrs"></article>');
+ show('<h3>'+name+'</h3><div id="tier" class="tabs"></div><article id="attrs"></article>');
  function display(i){
   const [id,type,info,spell]=rows[i];
   $('#attrs').innerHTML=icon(id,'itemIcon')+(spell?icon(spell,'itemIcon'):'')+'<p>'+info.split('|').join('</p><p>')+'</p>';
@@ -196,7 +257,10 @@ tabs('#groups',['装备','技能书','补给道具','怪物掉落'],index=>{
  $('#tips').textContent=help[index];
  function render(filter){
   const q=search.value.trim();
-  const list=$('#list');list.replaceChildren();
+  const list=$('#list');list.replaceChildren();list.scrollTop=0;
+  const gear=key==='gear';
+  $('#counter').hidden=true;
+  $('#catalogue').classList.toggle('rack',gear);
   entries.forEach((entry,n)=>{
    const [name,rows]=entry,kind=typeOf(entry);
    if(filter&&kind!==filters[filter])return;
@@ -204,9 +268,21 @@ tabs('#groups',['装备','技能书','补给道具','怪物掉落'],index=>{
    const b=document.createElement('button');
    b.innerHTML=(mobs?'<span class="mob">'+String(n+1).padStart(2,'0')+'</span>':icon(rows[0][3]||rows[0][0]))+'<span>'+name+'<small>'+(name==='作废观战票'?'幽灵专用':kind)+'</small></span>';
    b.onclick=()=>mobs?show('<div class="stamp">'+kind+'</div><h3>'+name+'</h3><p>生命 '+rows[1]+'　/　基础经验 '+rows[2]+'</p><p>'+loot[kind]+'</p>'):item(name,rows);
+   if(gear){
+    b.dataset.gear=name;
+    b.onclick=()=>{
+     inspectGear(name,rows);
+     if(innerWidth<=930)$('#counter').scrollIntoView({block:'nearest'});
+    };
+   }
    list.append(b);
   });
   if(!list.childElementCount)list.textContent='没有匹配结果，换个词试试。';
+  if(gear&&list.childElementCount){
+   $('#counter').hidden=false;
+   const first=list.querySelector('[data-gear="消防斧"]')||list.firstChild;
+   inspectGear(first.dataset.gear,DB.gear[first.dataset.gear]);
+  }
   search.oninput=()=>render(filter);
  }
  if(filters.length>2)tabs('#filters',filters,render);
@@ -255,8 +331,7 @@ const reports=[
  '水塔下搭起临时救护站。有人搬来一把折叠椅，直到广播说全县只剩一个座位，才发现大家都盯着它。',
  '港区的救济物资还在货场。发放员说得等收件人签字，收件人说得先有车去货场。',
  '棒球场的两排帐篷连成了病房。看台上的记分牌没拆，志愿者用它记今天还剩几张床。',
- '主街的店面烧得只剩砖墙。第二天店长又挂起清仓的牌子，这次倒真是最后一天了。',
- '松溪边上看不见总站，倒听得清每一声车笛。有人把地图折好，打算再走过一座桥。'
+ '南田桥下停着一条小船，岸边放着包裹。撤离专员说，船桨按规定随船发放。至于船，得另买一张票。'
 ];
 let page=0;
 function report(n){
@@ -264,27 +339,46 @@ function report(n){
  $('#pressPhoto').innerHTML=photo('news'+page,DB.stories[page]);
  $('#headline').textContent=DB.stories[page];
  $('#reportText').textContent=reports[page];
- $('#edition').textContent=String(page+1).padStart(2,'0')+' / 12';
+ $('#edition').textContent=String(page+1).padStart(2,'0')+' / '+reports.length+'　·　'+DB.storyPoints[page].slice(1).join(',');
 }
 $('.pager button').onclick=()=>report(page-1);
 $('.pager button:last-child').onclick=()=>report(page+1);
 report(0);
 const previous=[];
+let path=[];
+const periods=['07:00 – 12:00','15:00 – 20:00','23:00 – 28:00','31:00 – 36:00','39:00 – 43:30','46:00 – 49:30','51:30 – 54:30','55:40 – 57:40','58:20 – 59:20','59:20 – 59:56'];
+function border([x,y,r],color){
+ const k=Math.floor(r*41/100);
+ const pts=[[r,k],[k,r],[-k,r],[-r,k],[-r,-k],[-k,-r],[k,-r],[r,-k]];
+ if(!r)return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ff4a40"/>';
+ const mask=color==='white'?'<path d="M0 0H1600V1600H0Z M'+pts.map(([a,b])=>[x+a,y+b].join(',')).join(' L')+'Z" fill="#c01717" fill-opacity=".3" fill-rule="evenodd" stroke="none"/>':'';
+ return mask+'<polygon vector-effect="non-scaling-stroke" stroke-width="2" points="'+pts.map(([a,b])=>[x+a,y+b].join(',')).join(' ')+'" stroke="'+color+'"/>';
+}
+function phase(i){
+ $('#phase').value=i;$('#earlier').disabled=!i;$('#later').disabled=i===9;
+ $('#phaseTime').textContent=periods[i];
+ const [x,y,r]=path[i+1];
+ $('#rings').innerHTML=border(path[i],'white')+border(path[i+1],'#62ffc7');
+ $('#route').textContent='航线 '+path.line+' · '+path.end+'　'+(r?'目标 '+x+', '+y+'　半径 '+r+' 格':'59:56 全图进入红区');
+}
 function drawCircle(){
  const g=$('#size').selectedIndex;
  const choices=DB.circles.filter(([line])=>Math.floor((line-1)/3)===g&&line!==previous[g]);
- const [line,end,id,x,y,r,a,b,t]=choices[Math.floor(Math.random()*choices.length)];
+ const [line,end,id,x,y,r]=choices[Math.floor(Math.random()*choices.length)];
  previous[g]=line;
- $('#rings').innerHTML='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="white"/><circle cx="'+a+'" cy="'+b+'" r="'+t+'" stroke="#63ffcb" fill="#43dfa025"/>';
- $('#route').textContent='航线 '+line+' · 终点 '+end+'　白线为首圈，薄荷色为二圈。';
- $('#clear').hidden=false;
- $('#pins').hidden=true;
+ path=[[x,y,r],...DB.paths[line-1].slice(1)];path.line=line;path.end=end;
+ $('#clear').hidden=$('#clock').hidden=false;
+ $('#pins').hidden=true;phase(0);
+ if(innerWidth<931) $('.board').scrollIntoView({block:'start'});
 }
+$('#phase').oninput=e=>phase(+e.target.value);
+$('#earlier').onclick=()=>phase(+$('#phase').value-1);
+$('#later').onclick=()=>phase(+$('#phase').value+1);
 $('#spin').onclick=drawCircle;
 $('#size').onchange=drawCircle;
 $('#clear').onclick=()=>{
  $('#rings').replaceChildren();$('#pins').hidden=false;
- $('#clear').hidden=true;
- $('#route').textContent='9 条航线，288 个首圈。抽一次看看该往哪边跑。';
+ $('#clear').hidden=$('#clock').hidden=true;
+ $('#route').textContent='9 条航线，288 个首圈。白线是当前圈，薄荷色是目标圈。';
 };
 $('#places').addEventListener('click',()=>$('#clear').click());

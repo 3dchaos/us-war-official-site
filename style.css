@@ -144,3 +144,75 @@ dialog:not(.image) img:not(.itemIcon){margin:auto}
 @media(min-width:1120px) and (max-width:1370px){#roster button{padding-inline:10px}}
 @media(max-width:780px){.report{display:grid;margin-top:38px}#pins button:nth-child(2){margin-top:10px}#pins button:first-child{margin-top:-4px}.simulate{gap:8px}#spin{font-size:14px;padding:7px 9px}}
 
+
+/* Field atlas */
+#layers{margin-bottom:24px}
+#pins button,#pins button:first-child,#pins button:nth-child(2){margin:0;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:100%;box-shadow:1px 2px #13283e}
+#pins button span{display:none}
+#pins button em{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);white-space:nowrap;font:900 clamp(11px,.91vw,14px)/1.25 "Microsoft YaHei",sans-serif;color:#fff7d9;text-shadow:1px 1px 2px #000;background:#111e30e6;padding:2px 4px}
+#pins button.active em,#pins button:hover em{background:#bd271a;color:white}
+#clock{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto;flex-wrap:wrap}
+#clock input{width:min(300px,45vw);accent-color:var(--red)}
+#clock button{font-size:20px;border:2px solid;font-weight:bold;width:38px}
+#clock button:disabled{color:#aa9b7a;cursor:default}
+#clock strong{font-size:21px;min-width:146px;text-align:center}
+#places{margin-top:24px}
+#places button{font-size:14px;padding:5px 10px}
+#location img{aspect-ratio:1.61}
+#location p{margin-top:8px;min-height:84px}
+#people .title+.subhead{margin-top:16px}
+#guests{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#guests article{background:var(--cream);color:var(--ink);padding:9px 9px 14px;border:3px solid #080f18;box-shadow:5px 6px #09111f;display:flex;flex-direction:column}
+#guests article:nth-child(2){--base:#1f608e}
+#guests article:nth-child(3){--base:#16786e}
+.poster{position:relative;isolation:isolate;background:repeating-conic-gradient(from 12deg at 55% 68%,#fff2c32a 0 9deg,transparent 9deg 21deg),var(--base,#cc3523);overflow:hidden;aspect-ratio:1.74;border:2px solid}
+.poster:before{content:'';position:absolute;inset:0;background:radial-gradient(#0003 1px,transparent 1px) 0 0/5px 5px}
+.poster img{position:absolute;right:1%;bottom:-3%;height:103%;width:70%;object-fit:contain;filter:drop-shadow(2px 0 #ffefcb) drop-shadow(-2px 0 #ffefcb)}
+.poster h3{position:absolute;bottom:3%;left:4%;transform:rotate(-6deg) skew(-6deg);background:var(--yellow);padding:3px 12px;box-shadow:4px 5px #101821}
+.poster b{font:clamp(72px,7.8vw,116px)/1 var(--heavy);position:absolute;left:3%;top:3%;color:#fff6d7ab;z-index:-1}
+#guests h4,#guests p{margin:8px 9px 0}
+#guests h4{font-size:17px}#guests p{margin-bottom:15px;font-size:15px}
+#guests article>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:auto 8px 0;padding-top:12px;border-top:1px dashed;font-size:14px;font-weight:bold}
+#guests button:hover{color:var(--red)}
+#guests .sample{background:var(--ink);color:var(--cream);padding:3px 9px;white-space:nowrap}
+#guests .sample:hover{background:var(--red);color:white}
+#guests article small{color:#735532}
+.rack{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+.rack #list{max-height:645px;overflow:auto;padding:4px 8px 6px 2px;scrollbar-color:#b63525 #dccba5;gap:8px;grid-template-columns:repeat(auto-fill,minmax(159px,1fr))}
+.rack #list button{font-size:14px;padding:7px;gap:7px}
+#list button.active{background:var(--yellow);box-shadow:2px 3px #111e30}
+#counter{border:var(--line);background:#fff5dd;box-shadow:4px 5px var(--ink);min-width:0}
+#gear-view{background:radial-gradient(ellipse at 50% 48%,var(--glow),#0f2136 75%);width:100%;border:0;max-width:none;position:relative;isolation:isolate;overflow:hidden}
+#gear-view:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 30px);z-index:-1}
+#gearCanvas{display:block;touch-action:none;filter:drop-shadow(4px 6px 5px #040d19a1)}
+#gear-view .tag,#resetGear,#gloading{position:absolute;top:10px;color:var(--cream);background:#101d31c9;padding:4px 10px;font-weight:bold;font-size:13px}
+#gear-view .tag{left:10px;pointer-events:none}#resetGear{right:10px}#resetGear:hover{color:var(--yellow)}#gloading{top:50%}
+.ginfo{padding:14px 20px 19px}
+.ginfo h3{margin:10px 0;font-size:23px}
+#quality,#gadjust{justify-content:flex-start;gap:7px}
+#quality button{font-size:15px;padding:4px 12px}
+#gadjust{display:flex;justify-content:space-between;font-size:14px;font-weight:bold}
+#gadjust input{width:clamp(80px,10vw,138px);accent-color:var(--red)}
+#gstats{display:flex;align-items:center;gap:6px;font-size:15px;margin:14px 0}
+#gstats img{width:48px;height:48px}
+#blueprint{padding:4px 10px;font-size:13px}
+@media(max-width:1080px){#guests{gap:12px}#guests article>div:last-child{margin-inline:0;font-size:13px}}
+@media(max-width:930px){.rack{grid-template-columns:1fr}.rack #list{max-height:300px}.rack #counter{width:min(100%,590px);margin:auto}#guests{grid-template-columns:repeat(2,1fr)}#location p{min-height:0}}
+@media(max-width:720px){
+#pins button,#pins button:first-child,#pins button:nth-child(2){width:20px;height:20px}
+#pins button span{display:block;rotate:none;font-size:11px}
+#pins button em{display:none}
+#pins button:nth-child(2){margin-top:4px}
+#pins button:first-child{margin-top:-3px}
+#guests{grid-template-columns:1fr;gap:22px;max-width:420px;margin:auto}
+.ginfo{padding:12px}#quality{gap:4px}#quality button{padding:4px 7px;font-size:13px}
+#places button{font-size:13px;padding:4px 6px}
+.rack #list{grid-template-columns:1fr 1fr;gap:6px}.rack #list button{font-size:13px}
+#gear-view .tag,#resetGear{font-size:11px;top:5px;padding:3px 6px}
+}
+
+
+.poster img{height:98%;bottom:0}
+#guests article:last-child img{clip-path:inset(0 0 7% 0)}
+@media(max-width:930px){#clock:not([hidden]){margin-block:8px}.map-layout:has(#pins[hidden]) #location,#map:has(#clock:not([hidden])) #places{display:none}}
+@media(min-width:721px) and (max-width:1150px){#pins button em{font-size:10px;bottom:13px}#pins button,#pins button:first-child,#pins button:nth-child(2){width:13px;height:13px}}

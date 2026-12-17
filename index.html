@@ -52,16 +52,21 @@
 </div></section>
 <section id="map" class="shell block">
 <div class="title"><small>FIELD MAP</small><h2>自由县<span>战场地图</span></h2></div>
-<div class="map-layout"><div class="board"><img src="assets/map.webp" alt="自由县战场全图" loading="lazy" width="1200" height="800"><svg id="rings" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins"></div><button class="enlarge" data-img="map" data-name="自由县全图 · 1600 × 1600">⤢ 查看大图</button></div>
+<div id="layers" class="tabs"><button class="active">全县地标</button><button>战场访客</button><button>六座桥梁</button></div>
+<div class="map-layout"><div class="board"><img src="assets/county.webp" alt="自由县战场全图" loading="lazy" width="1200" height="800"><svg id="rings" viewBox="0 0 1600 1600" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins"></div><button class="enlarge" data-img="map" data-name="自由县全图 · 1600 × 1600">⤢ 查看大图</button></div>
 <article id="location"></article></div>
 <div class="tabs" id="places"></div>
-<div class="simulate"><label>首圈预演 <select id="size"><option>18–24 人</option><option>12–17 人</option><option>8–11 人</option></select></label>
+<div class="simulate"><label>缩圈预演 <select id="size"><option>18–24 人</option><option>12–17 人</option><option>8–11 人</option></select></label>
 <button id="spin" class="link">随机抽圈</button><button id="clear" hidden>清除</button>
-<span id="route" aria-live="polite">9 条航线，288 个首圈。抽一次看看该往哪边跑。</span></div>
-<p class="hint">游戏里按 Ctrl + M 开关地图，左键标点，右键清除并停步。绿箭头指向自选位置，黄箭头带你回圈。</p>
+<span id="route" aria-live="polite">9 条航线，288 个首圈。白线是当前圈，薄荷色是目标圈。</span></div>
+<div id="clock" hidden><button id="earlier" aria-label="上一阶段">←</button><input id="phase" type="range" value="0" min="0" max="9" aria-label="缩圈阶段"><button id="later" aria-label="下一阶段">→</button><strong id="phaseTime"></strong></div>
+<p class="hint">游戏中按 M 开关大图，Esc 收起，Tab 切换小地图。左键标点寻路，右键清除并停步。绿箭头指向标记，黄箭头指向安全区。</p>
 </section>
 <section class="dark" id="people"><div class="shell block">
-<div class="title"><small>WHO'S WHO</small><h2>总站<span>人物档案</span></h2></div>
+<div class="title"><small>WHO'S WHO</small><h2>自由县<span>人物档案</span></h2></div>
+<div class="subhead"><h3>战场特邀访客</h3><b>GUEST STARS</b></div>
+<div id="guests"></div>
+<div class="subhead"><h3>总站办事处</h3><b>BUS TERMINAL</b></div>
 <div class="tabs" id="roster"></div><div class="two" id="profile"></div>
 <div class="subhead"><h3>平民换装间</h3><b>3D MODEL</b></div>
 <div class="two models">
@@ -73,7 +78,19 @@
 <section id="items" class="block shell">
 <div class="title"><small>COUNTY ARCHIVES</small><h2>装备技能<span>大图鉴</span></h2></div>
 <div class="tools"><div id="groups" class="tabs"></div><input type="search" placeholder="搜名称、部位、效果…" aria-label="搜索当前图鉴" maxlength="40"></div>
-<div class="tabs" id="filters"></div><p id="tips"></p><div id="list"></div>
+<div class="tabs" id="filters"></div><p id="tips"></p><div id="catalogue">
+<div id="counter">
+<div id="gear-view" class="viewer">
+<canvas id="gearCanvas" width="980" height="690" aria-label="装备三维模型，拖动旋转"></canvas>
+<span id="gloading">模型加载中…</span><img id="gfallback" alt="装备设计稿" hidden>
+<div class="tag">3D　/　装备展示</div><button id="resetGear" title="复位视角">↺ 复位</button>
+</div>
+<div class="ginfo">
+<div id="gadjust"><label>转向 <input type="range" id="gangle" min="-180" max="180" value="0"></label><label>缩放 <input type="range" id="gzoom" min="60" max="240" value="100"></label></div>
+<h3 id="gname"></h3><div class="tabs" id="quality"></div>
+<div id="gstats"></div><button id="blueprint" class="link">放大设计稿 ↗</button>
+</div></div>
+<div id="list"></div></div>
 </section>
 <section id="radio" class="dark"><div class="shell block">
 <div class="title"><small>ON AIR • FM 66</small><h2>自由县<span>影音电台</span></h2></div>
