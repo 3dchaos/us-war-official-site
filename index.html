@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="美国大战 · 自由县的末班车。查 210 件装备的五档属性、10 组装备联动、技能书与战场地图，听自由县电台。">
 <title>美国大战 · 自由县的末班车</title>
-<link rel="icon" href="assets/eagle.webp"><link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="model.js"></script><script defer src="main.js"></script>
+<link rel="icon" href="assets/eagle.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="county25.css">
+<script defer src="data.js"></script><script defer src="model.js"></script><script defer src="main.js"></script><script defer src="county25.js"></script>
 </head>
 <body id="home">
 <header><div class="shell bar">
@@ -27,6 +27,7 @@
 <a href="#items"><img src="assets/book.webp" alt=""><b>装备技能</b><span>GEAR &amp; SKILLS</span><i>➜</i></a>
 <a href="#radio"><img src="assets/radio.webp" alt=""><b>影音电台</b><span>RADIO &amp; TV</span><i>➜</i></a>
 </div>
+<a href="#county25" class="shell county-line"><b>V2.5 试测预告</b> 三图九房、精英宝宝、称号商店 <span>试算本局奖金 →</span></a>
 <section class="shell block" id="story">
 <div class="title"><small>LIBERTY COUNTY</small><h2>欢迎来到<span>自由县</span></h2></div>
 <div class="two story">
@@ -46,8 +47,38 @@
  <div class="pager"><button aria-label="上一篇">←</button><b id="edition"></b><button aria-label="下一篇">→</button></div>
  </article>
 </div></section>
+<section class="shell block" id="county25" aria-labelledby="edition25">
+<div class="title"><small>COUNTY TRANSIT　 /　 V2.5 试测预告</small><h2 id="edition25">这一趟<span>能挣多少？</span></h2></div>
+<p class="dispatch-intro">三张地图，各有三间轮转房。按开战席位选图，出局就能回总站再排。这里试算新规则，首测服仍以游戏内战报为准。</p>
+<div class="dispatch-samples"><b>同战绩比一比</b><button data-size="0">8 人小图</button><button data-size="1">14 人中图</button><button data-size="2">24 人大图</button></div>
+<div class="dispatch-grid">
+ <article data-v="dispatch" class="dispatch-info">
+  <span data-v="rooms"></span><h3 data-v="head"></h3>
+  <strong data-v="zone"></strong><div data-v="roster"></div>
+  <div class="dispatch-scenes" data-v="scenes"></div>
+  <h4 data-v="first"></h4><p data-v="note"></p><h4 data-v="next"></h4><p data-v="second"></p>
+  <div class="storage-note" data-v="storage"></div>
+ </article>
+ <article class="dispatch-pick"><h3>我的战绩</h3><div data-v="inputs"></div>
+ <small>总席包括机器人。至少 6 席、4 名真人才累计连续战绩。倒三后冲出倒三，有一次翻身奖。</small></article>
+ <article class="dispatch-slip" aria-live="polite" aria-atomic="true">
+  <b>自由县 · 结算票</b><div data-v="stub"></div>
+  <div data-v="lines"></div>
+  <div class="dispatch-pay"><strong data-v="total"></strong> 金币</div>
+  <small data-v="desc"></small>
+ </article>
+</div>
+<div class="dispatch-extras">
+ <details><summary>奖金怎么算？</summary>
+ <p>有效局每位真人保底 150 金币。名次浮动部分按地图、人数、真人占比及超过的对手数结算。真人击杀分段累加，前 3 人每人 100，第 4～6 人每人 60，第 7～10 人每人 30。前 5 个机器人每个 12。</p>
+ <p>普通怪每只 4，精英每只 20，首领每只 80，分别计前 20、5、2 只。三图野怪奖上限为 120、220、340。连续前三从第二次起加名次奖的 5%、10%、15%、20%。连续倒三补 20、40、60、80，冲出倒三比继续倒三多领 10。</p>
+ <p>单人陪练最高 500。机器人与作废局不发奖。先回总站也能领，后开的房间若先结束，连续战绩等前一局有结果再算。</p></details>
+ <details><summary>十步一杀与精英宝宝</summary><p>五档「十步一杀」加入战局书池，沿用 F1～F4 书位。巡街猫哨、牧场铜铃、稻田护符分别召唤追击、护主、近战压制型精英随从。每人只能带一只，宝宝的有效击杀归主人。</p></details>
+ <details><summary>称号能带回总站吗？</summary><p>准备房找小蛮（62,66）购买。传奇限 1 枚，名人限 2 枚，外号可装满剩余位置，总共最多 5 枚。称号只改变外观，存活带回，死亡全部消失，不能拾取。</p><button class="link" data-v="titleBtn">查看 20 枚称号与价格 ↗</button></details>
+</div>
+</section>
 <section class="dark" id="guide"><div class="shell block">
-<div class="title"><small>SURVIVAL GUIDE</small><h2>末班车<span>生存攻略</span></h2></div>
+<div class="title"><small>首测版　/　SURVIVAL GUIDE</small><h2>末班车<span>生存攻略</span></h2></div>
 <div id="chapters" class="tabs"></div><div id="lesson" class="two"></div>
 </div></section>
 <section id="map" class="shell block">
